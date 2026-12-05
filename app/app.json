@@ -18,7 +18,11 @@
       "blockedPermissions": [
         "android.permission.SYSTEM_ALERT_WINDOW"
       ],
-      "package": "com.azkaanugrah.settlescan"
+      "package": "com.azkaanugrah.settlescan",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -59,8 +63,15 @@
       "typedRoutes": true
     },
     "extra": {
-      "router": {},
-      "eas": {}
-    }
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "1c7cae52-24d3-4afe-98cd-18fe31d44222"
+      }
+    },
+    "owner": "azkaanugrah30-debug"
   }
 }
