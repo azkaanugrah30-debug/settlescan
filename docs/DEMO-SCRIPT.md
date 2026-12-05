@@ -7,24 +7,23 @@
 
 ---
 
-## Segment 1 — The Problem · 0:00–0:30
+## Segment 1 — Hook + why this app exists · 0:00–0:30
 
-**Shot list**
-- Close-up: a small coffee stall / warung counter, a price board in Rupiah.
-- Customer opens a wallet showing several different tokens (SOL, USDC, a long-tail token).
-- Merchant shaking their head at a block explorer on a laptop — cut away quickly.
+**The hook (first 5 seconds — no logo, no intro, straight into the pain)**
+- Close-up: a customer at a warung counter says "Sudah saya kirim ya" and walks away. The merchant stares at their phone — nothing. No sound, no notification, no proof.
+- Freeze on the merchant's face. On-screen text: **"Sent" ≠ paid.**
 
 **Narration (EN)**
-> "This warung prices in rupiah. Its customers hold crypto — but never the same token, and never the one on the price board. And when a crypto payment does go through, there's no beep, no receipt, no moment that says: paid. The merchant has to go check a block explorer by hand. SettleScan fixes all three."
+> "He said 'sent'. But the merchant's phone says… nothing. No beep. No notification. No proof the money ever arrived. This warung prices in rupiah, its customers pay in crypto — different tokens, a moving exchange rate, and afterwards the merchant has to check a block explorer by hand just to know if they got paid. That's why we built SettleScan."
 
-`[ID: Tekankan 3 masalah sesuai urutan: token tidak seragam, kurs tidak pasti, tidak ada bukti "lunas". Jangan sebut fitur dulu.]`
+`[ID: Hook wajib di 5 detik pertama: kontras "sudah kirim" vs HP merchant yang kosong. Lalu alasan aplikasi dibuat: (1) harga Rupiah vs token bermacam-macam, (2) kurs bergerak, (3) tidak ada bukti lunas. Jangan sebut fitur dulu — fitur masuk mulai segmen 2.]`
 
 ---
 
 ## Segment 2 — Merchant creates the bill · 0:30–1:20
 
-**Shot list**
-- Merchant phone: open SettleScan → Merchant mode → type **Rp150.000**.
+**Shot list** *(this segment doubles as the "how to use it — merchant side" tutorial; keep each tap readable, add small numbered captions 1-2-3 on screen)*
+- Merchant phone: open SettleScan → tap **Mode Merchant — Buat Tagihan** → type **Rp150.000** → choose **USDC** → tap **Buat Tagihan**.
 - Screen shows USDC amount + "Rate locked · 0:60" countdown starting. CoinGecko attribution visible on the price screen — keep it in frame.
 - Merchant screen: QR code large on its card, with the locked rate and countdown under it, plus the "share payment link" button.
 
@@ -37,8 +36,10 @@
 
 ## Segment 3 — Customer scans and signs · 1:20–2:10
 
-**Shot list**
-- Customer opens SettleScan → Pay → scans the merchant's QR code. Payment details open, including the token's CoinGecko liquidity info.
+**Shot list** *(this is the "how to scan" tutorial — film it as explicit steps with numbered captions)*
+- Customer phone: open SettleScan → tap **Bayar — Scan QR** → tap **Scan QR merchant**.
+- Camera opens → customer points it at the merchant's QR code (hold both phones steady, QR fills the frame for 1 second) → the app reads it automatically, no button press.
+- Payment details open, including the token's CoinGecko liquidity info.
 - Close-up of payment details in plain language: Rp150.000 · 9.24 USDC · the CoinGecko rate used.
 - Customer taps Connect → wallet (Mobile Wallet Adapter) → Sign.
 - Merchant screen status animates: *waiting → detected → …*
@@ -53,7 +54,7 @@
 ## Segment 4 — Notification + receipt · 2:10–2:40
 
 **Shot list**
-- Merchant phone: status flips to **finalized** → notification drops in: "Rp150.000 received — 9.24 USDC · finalized" + register sound (let the sound play, don't talk over it).
+- Merchant phone: status flips to **finalized** → **the notification moment (the payoff of the whole video)**: a notification drops in: "💰 Pembayaran diterima — Rp150.000 · 9.24 USDC · finalized on Solana" + notification sound (let the sound play, don't talk over it).
 - Customer phone: notification + digital receipt in the history — fiat amount, token paid, CoinGecko rate at payment time, transaction signature.
 - Both phones side by side in one frame, both showing confirmation.
 
@@ -86,7 +87,10 @@
 ## Pre-upload checklist (video only)
 
 - [ ] Runtime ≤ 3:00
+- [ ] Hook lands in the first 5 seconds ("sent" ≠ paid) and the why is explained before any feature
+- [ ] How-to-scan steps are readable (numbered captions, QR fills the frame)
 - [ ] Wallet flow visible end-to-end (connect + sign, no cuts in Segment 3)
+- [ ] Notification moment on BOTH phones after payment, sound audible
 - [ ] CoinGecko attribution visible in Segment 2
 - [ ] Notification moment audible (register sound not mixed out)
 - [ ] Link is public / anyone-with-the-link can view
