@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: settlescan-server
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: COINGECKO_API_TIER
+        value: pro
+      - key: SOLANA_RPC_URL
+        value: https://api.devnet.solana.com
