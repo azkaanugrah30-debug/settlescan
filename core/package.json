@@ -1,0 +1,1 @@
+{"description":"Clean-room TapLunas core logic: Solana Pay URLs, proxy client, receipts and payment status. No template code, no dependencies.","name":"taplunas-core","private":true,"scripts":{"test":"node --test test/core.test.js"},"type":"module","version":"0.1.0"}
