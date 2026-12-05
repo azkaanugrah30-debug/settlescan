@@ -31,9 +31,9 @@ Real captures from the app running on a phone (devnet):
 
 | | |
 |---|---|
-| ![Merchant — bill created with QR](screenshots/01-merchant-bill-qr.jpg) | ![Home — live SOL price](screenshots/02-home-live-price.jpg) |
+| ![Merchant — bill created with QR](screenshots/1230dba2-2aa7-47a7-952d-0b98f02969b9.jpeg) | ![Home — live SOL price](screenshots/5c6d1123-ddb4-493e-b284-8732aeb29a29.jpeg) |
 | Merchant creates a bill — CoinGecko rate locked, Solana Pay QR ready to scan or share | Live SOL price in Rupiah on the home screen — Data by CoinGecko |
-| ![Customer — payment details](screenshots/03-pay-details.jpg) | ![Paid — notification](screenshots/04-paid-notification.jpg) |
+| ![Customer — payment details](screenshots/3bd837b1-e68e-4583-8251-2b6c706c2d8c.jpeg) | ![Paid — notification](screenshots/28a6967d-eda8-440f-99af-116bdfe0bcbf.jpeg) |
 | Customer reviews the payment details and signs in their wallet | Payment finalized on-chain — "Payment successful" with the notification banner |
 
 See the `screenshots/` folder.
