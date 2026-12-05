@@ -13,6 +13,7 @@ import { showError } from '@/utils/show-error'
 export default function SignIn() {
   const { signIn } = useAuth()
   const [isSigningIn, setIsSigningIn] = useState(false)
+  const [errorText, setErrorText] = useState<string | null>(null)
 
   // Sign-in goes through the wallet, which can decline or fail the request.
   async function handleSignIn() {
@@ -20,11 +21,13 @@ export default function SignIn() {
       return
     }
     setIsSigningIn(true)
+    setErrorText(null)
     try {
       await signIn()
       // We only get here when sign-in succeeded, so it is safe to navigate.
       router.replace('/')
     } catch (error) {
+      setErrorText(error instanceof Error ? error.message : String(error))
       showError('Could not sign in', error)
     } finally {
       setIsSigningIn(false)
@@ -63,6 +66,11 @@ export default function SignIn() {
           >
             {isSigningIn ? 'Connecting...' : 'Connect'}
           </AppButton>
+          {errorText ? (
+            <AppText style={{ color: '#FF7A7A', marginTop: 12, marginHorizontal: 16, textAlign: 'center' }}>
+              {errorText}
+            </AppText>
+          ) : null}
         </View>
       </SafeAreaView>
     </AppView>

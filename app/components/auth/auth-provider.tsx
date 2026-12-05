@@ -1,11 +1,10 @@
 import { createContext, type PropsWithChildren, use, useMemo } from 'react'
-import { SignInOutput, useMobileWallet } from '@wallet-ui/react-native-web3js'
-import { AppConfig } from '@/constants/app-config'
+import { useMobileWallet } from '@wallet-ui/react-native-web3js'
 import { useMutation } from '@tanstack/react-query'
 
 export interface AuthState {
   isAuthenticated: boolean
-  signIn: () => Promise<SignInOutput>
+  signIn: () => Promise<void>
   signOut: () => Promise<void>
 }
 
@@ -20,14 +19,18 @@ export function useAuth() {
   return value
 }
 
+// Connect uses a plain Mobile Wallet Adapter authorize (no sign-in payload).
+// The authorize + sign_in combination proved unreliable with Phantom in
+// Testnet Mode: the connect sheet opened, but the flow never completed.
+// Plain authorize is the standard connect path; transaction signing happens
+// later, in the payment flow, where it belongs.
 function useSignInMutation() {
-  const { signIn } = useMobileWallet()
+  const { connect } = useMobileWallet()
 
   return useMutation({
-    mutationFn: async () =>
-      await signIn({
-        uri: AppConfig.uri,
-      }),
+    mutationFn: async () => {
+      await connect()
+    },
   })
 }
 

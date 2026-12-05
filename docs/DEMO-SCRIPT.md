@@ -1,9 +1,19 @@
 # SettleScan — Demo Video Script (≤ 3 minutes)
 
 **Format:** YouTube / Loom / X, public link. Max 3:00 — target cut: **2:55**.
-**Devices:** Two Android phones (Merchant + Customer), or one phone plus an emulator; Fake Wallet on devnet (or a real wallet on Seeker/Android).
-**Before recording:** Devnet SOL funded in the customer wallet · proxy server running · CoinGecko rate reachable · both phones' notifications unmuted, volume up (the register sound is part of the story) · screen-record both phones if possible, edit side-by-side for the confirmation moment.
+**Devices:** Two Android phones (Merchant + Customer) if available — or ONE phone using the one-phone path below. Fake Wallet on devnet (or a real wallet on Seeker/Android).
+**Before recording:** Devnet SOL funded in the customer wallet (faucet.solana.com) · devnet USDC in the customer wallet (faucet.circle.com → Solana Devnet) · proxy server running · CoinGecko rate reachable · notifications unmuted, volume up (the notification sound is part of the story) · screen-record both phones if possible, edit side-by-side for the confirmation moment.
+**⚠️ Phantom cold start (proven on the recording device):** Phantom only starts its Mobile Wallet Adapter connection server on a cold start. **Force-close Phantom from Recents immediately before every Connect / sign take**, or the connection is refused. Do this off-camera, right before Segment 3.
 **Narration:** English (script below). Production notes are in [brackets].
+
+---
+
+## One-phone recording path (single device plays both roles)
+
+- **Segment 2 (merchant):** Merchant tab → type **Rp150,000** → **Create Bill** → the QR appears → tap **Share payment link** → **Copy** the link.
+- **Segment 3 (customer):** Pay tab → **Paste** the payment link → payment details open (amount, CoinGecko rate, liquidity) → force-close Phantom from Recents (off-camera beat) → tap **Pay now** → approve in Phantom.
+- **Segment 4 (payoff):** The same phone shows the bill status flip to **Paid!**, the payment notification drops in, and the Receipts tab holds the digital receipt — amount, token, CoinGecko rate, signature. One device proves the whole loop: bill → pay → notified → receipt.
+- If a second phone is available, prefer the two-phone version in the segments below (merchant and customer notifications side by side is the stronger shot).
 
 ---
 
