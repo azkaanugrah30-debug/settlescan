@@ -2,11 +2,12 @@ import { useMobileWallet } from '@wallet-ui/react-native-web3js'
 import Clipboard from '@react-native-clipboard/clipboard'
 import { CameraView, useCameraPermissions } from 'expo-camera'
 import React, { useCallback, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { Pressable, ScrollView, StyleSheet, TextInput, useColorScheme, View } from 'react-native'
 import { AppButton } from '@/components/app-button'
 import { AppPage } from '@/components/app-page'
 import { AppText } from '@/components/app-text'
 import { AppView } from '@/components/app-view'
+import { Brand } from '@/constants/colors'
 import { fetchLiquidity, type Liquidity } from '@/lib/settlescan/api'
 import { notifyPaymentSent } from '@/lib/settlescan/notifications'
 import { buildPaymentTransaction, parsePaymentUrl, type PaymentRequest } from '@/lib/settlescan/payment'
@@ -18,11 +19,16 @@ type Phase = 'idle' | 'scanning' | 'review' | 'paying' | 'paid' | 'error'
 export default function PayScreen() {
   const { account, connection, signAndSendTransactions } = useMobileWallet()
   const [permission, requestPermission] = useCameraPermissions()
+  const scheme = useColorScheme()
+  const cardBg = scheme === 'dark' ? Brand.deep : Brand.lavender
+  const cardBorder = scheme === 'dark' ? Brand.deepBorder : Brand.lavenderBorder
+  const inputColor = scheme === 'dark' ? '#ECEDEE' : '#11181C'
   const [phase, setPhase] = useState<Phase>('idle')
   const [request, setRequest] = useState<PaymentRequest | null>(null)
   const [liquidity, setLiquidity] = useState<Liquidity | null>(null)
   const [signature, setSignature] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
+  const [manualUrl, setManualUrl] = useState('')
 
   const acceptUrl = useCallback(async (url: string) => {
     setError(null)
@@ -115,24 +121,65 @@ export default function PayScreen() {
     )
   }
 
+  const intakeRow = (title: string, subtitle: string, onPress: () => void) => (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.intakeRow,
+        { backgroundColor: cardBg, borderColor: cardBorder, opacity: pressed ? 0.7 : 1 },
+      ]}
+    >
+      <AppView style={{ flex: 1, gap: 2, backgroundColor: 'transparent' }}>
+        <AppText type="defaultSemiBold" style={{ fontSize: 17 }}>
+          {title}
+        </AppText>
+        <AppText style={{ opacity: 0.65, fontSize: 13 }}>{subtitle}</AppText>
+      </AppView>
+      <AppText style={{ fontSize: 22, color: Brand.primary }}>›</AppText>
+    </Pressable>
+  )
+
   return (
     <AppPage>
-      <ScrollView contentContainerStyle={{ gap: 14 }}>
+      <ScrollView contentContainerStyle={{ gap: 16 }}>
         <AppText type="subtitle">Dapatkan tagihan</AppText>
-        <AppView style={{ gap: 10 }}>
-          <AppButton variant="filled" onPress={startScan}>
-            Scan QR merchant
-          </AppButton>
-          <AppButton onPress={pasteFromClipboard}>Tempel URL dari clipboard</AppButton>
+        <AppView style={{ gap: 10, backgroundColor: 'transparent' }}>
+          {intakeRow('Scan QR merchant', 'Arahkan kamera ke QR tagihan', () => void startScan())}
+          {intakeRow('Tempel dari clipboard', 'Gunakan link tagihan yang dibagikan merchant', () =>
+            void pasteFromClipboard(),
+          )}
+          <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
+            <AppText type="defaultSemiBold" style={{ fontSize: 17 }}>
+              Masukkan URL tagihan
+            </AppText>
+            <TextInput
+              value={manualUrl}
+              onChangeText={setManualUrl}
+              placeholder="solana:…"
+              placeholderTextColor={scheme === 'dark' ? '#B9A8D9' : '#9A8FB5'}
+              autoCapitalize="none"
+              autoCorrect={false}
+              style={[styles.urlInput, { borderColor: cardBorder, color: inputColor }]}
+            />
+            <AppButton
+              variant="filled"
+              onPress={() => void acceptUrl(manualUrl)}
+              style={{ alignSelf: 'stretch' }}
+            >
+              Gunakan URL ini
+            </AppButton>
+          </AppView>
         </AppView>
 
-        {error && <AppText style={{ color: '#c0392b' }}>{error}</AppText>}
+        {error && <AppText style={{ color: '#E5484D' }}>{error}</AppText>}
 
         {request && (phase === 'review' || phase === 'paying' || phase === 'paid') && (
-          <AppView style={{ gap: 8 }}>
-            <AppText type="subtitle">Detail pembayaran</AppText>
-            <AppText>
-              Jumlah: {request.amount} {request.splToken ? 'USDC' : 'SOL'}
+          <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
+            <AppText type="defaultSemiBold" style={{ color: Brand.primary }}>
+              Detail pembayaran
+            </AppText>
+            <AppText style={{ fontSize: 24, fontWeight: '700' }}>
+              {request.amount} {request.splToken ? 'USDC' : 'SOL'}
             </AppText>
             <AppText>Tujuan: {ellipsify(request.recipient, 8)}</AppText>
             {request.message && <AppText>Keterangan: {request.message}</AppText>}
@@ -146,7 +193,12 @@ export default function PayScreen() {
               </AppText>
             )}
             {phase !== 'paid' && (
-              <AppButton variant="filled" onPress={pay} disabled={phase === 'paying'}>
+              <AppButton
+                variant="filled"
+                onPress={pay}
+                disabled={phase === 'paying'}
+                style={{ alignSelf: 'stretch', marginTop: 4 }}
+              >
                 {phase === 'paying' ? 'Memproses…' : 'Bayar sekarang'}
               </AppButton>
             )}
@@ -154,7 +206,7 @@ export default function PayScreen() {
         )}
 
         {phase === 'paid' && (
-          <AppView style={{ gap: 6 }}>
+          <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
             <AppText type="subtitle">🎉 Pembayaran berhasil</AppText>
             <AppText style={{ opacity: 0.7 }}>Signature: {signature ? ellipsify(signature, 10) : '-'}</AppText>
             <AppText>Notifikasi terkirim dan struk tersimpan di Riwayat.</AppText>
@@ -164,3 +216,28 @@ export default function PayScreen() {
     </AppPage>
   )
 }
+
+const styles = StyleSheet.create({
+  intakeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderRadius: 18,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
+    gap: 10,
+  },
+  card: {
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 18,
+    gap: 10,
+  },
+  urlInput: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 15,
+  },
+})

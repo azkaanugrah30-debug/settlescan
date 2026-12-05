@@ -1,13 +1,14 @@
 import { useMobileWallet } from '@wallet-ui/react-native-web3js'
 import { Keypair } from '@solana/web3.js'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ScrollView, Share, TextInput } from 'react-native'
+import { Pressable, ScrollView, Share, StyleSheet, TextInput, useColorScheme } from 'react-native'
 import { AppButton } from '@/components/app-button'
 import { AppPage } from '@/components/app-page'
 import { AppQrCode } from '@/components/app-qr-code'
 import { AppText } from '@/components/app-text'
 import { AppView } from '@/components/app-view'
 import { useCluster } from '@/components/cluster/cluster-provider'
+import { Brand } from '@/constants/colors'
 import { createQuote, fetchPaymentStatus, watchPayment, type Quote } from '@/lib/settlescan/api'
 import { usdcMint, COINGECKO_ATTRIBUTION, type PayToken } from '@/lib/settlescan/config'
 import { notifyPaymentReceived } from '@/lib/settlescan/notifications'
@@ -20,6 +21,10 @@ type Phase = 'idle' | 'creating' | 'waiting' | 'paid' | 'error'
 export default function MerchantScreen() {
   const { account } = useMobileWallet()
   const { selectedCluster } = useCluster()
+  const scheme = useColorScheme()
+  const cardBg = scheme === 'dark' ? Brand.deep : Brand.lavender
+  const cardBorder = scheme === 'dark' ? Brand.deepBorder : Brand.lavenderBorder
+  const inputColor = scheme === 'dark' ? '#ECEDEE' : '#11181C'
   const [amountIdr, setAmountIdr] = useState('150000')
   const [payToken, setPayToken] = useState<PayToken>('USDC')
   const [phase, setPhase] = useState<Phase>('idle')
@@ -113,53 +118,82 @@ export default function MerchantScreen() {
     )
   }
 
+  const tokenPill = (token: PayToken, label: string) => {
+    const selected = payToken === token
+    return (
+      <Pressable
+        onPress={() => setPayToken(token)}
+        style={({ pressed }) => [
+          styles.pill,
+          selected
+            ? { backgroundColor: Brand.primary, borderColor: Brand.primary }
+            : { backgroundColor: 'transparent', borderColor: cardBorder },
+          { opacity: pressed ? 0.7 : 1 },
+        ]}
+      >
+        {selected ? (
+          <AppText type="defaultSemiBold" lightColor="#FFFFFF" darkColor="#FFFFFF">
+            {label}
+          </AppText>
+        ) : (
+          <AppText type="defaultSemiBold">{label}</AppText>
+        )}
+      </Pressable>
+    )
+  }
+
   return (
     <AppPage>
-      <ScrollView contentContainerStyle={{ gap: 14 }}>
+      <ScrollView contentContainerStyle={{ gap: 16 }}>
         <AppText type="subtitle">Buat tagihan</AppText>
         <AppText style={{ opacity: 0.7 }}>
           Penerima: {ellipsify(account.address.toBase58(), 8)} ({selectedCluster.name})
         </AppText>
 
-        <AppView style={{ gap: 6 }}>
-          <AppText>Nominal (Rupiah)</AppText>
+        <AppView style={{ gap: 8, backgroundColor: 'transparent' }}>
+          <AppText type="defaultSemiBold">Nominal (Rupiah)</AppText>
           <TextInput
             value={amountIdr}
             onChangeText={setAmountIdr}
             keyboardType="number-pad"
             editable={phase === 'idle' || phase === 'error'}
-            style={{ borderWidth: 1, borderColor: '#8884', borderRadius: 12, padding: 12, fontSize: 18 }}
+            placeholderTextColor={scheme === 'dark' ? '#B9A8D9' : '#9A8FB5'}
+            style={[
+              styles.amountInput,
+              { borderColor: Brand.primary, backgroundColor: cardBg, color: inputColor },
+            ]}
           />
         </AppView>
 
-        <AppView style={{ flexDirection: 'row', gap: 8 }}>
-          <AppButton variant={payToken === 'USDC' ? 'filled' : 'tinted'} onPress={() => setPayToken('USDC')}>
-            Dibayar USDC
-          </AppButton>
-          <AppButton variant={payToken === 'SOL' ? 'filled' : 'tinted'} onPress={() => setPayToken('SOL')}>
-            Dibayar SOL
-          </AppButton>
+        <AppView style={{ flexDirection: 'row', gap: 10, backgroundColor: 'transparent' }}>
+          {tokenPill('USDC', 'Dibayar USDC')}
+          {tokenPill('SOL', 'Dibayar SOL')}
         </AppView>
 
         {(phase === 'idle' || phase === 'error') && (
-          <AppButton variant="filled" onPress={createBill}>
+          <AppButton variant="filled" onPress={createBill} style={{ alignSelf: 'stretch' }}>
             Buat Tagihan
           </AppButton>
         )}
         {phase === 'creating' && <AppText>Mengunci kurs di CoinGecko…</AppText>}
-        {error && <AppText style={{ color: '#c0392b' }}>{error}</AppText>}
+        {error && <AppText style={{ color: '#E5484D' }}>{error}</AppText>}
 
         {quote && paymentUrl && (phase === 'waiting' || phase === 'paid') && (
-          <AppView style={{ gap: 10, alignItems: 'center' }}>
-            <AppText type="subtitle">
+          <AppView style={styles.qrCard}>
+            <AppText
+              type="subtitle"
+              lightColor={Brand.abyss}
+              darkColor={Brand.abyss}
+              style={{ textAlign: 'center' }}
+            >
               {quote.tokenAmount} {quote.payToken}
             </AppText>
-            <AppText style={{ opacity: 0.7 }}>
+            <AppText lightColor={Brand.abyss} darkColor={Brand.abyss} style={{ opacity: 0.7, textAlign: 'center' }}>
               Kurs terkunci: Rp{quote.rateIdrPerToken.toLocaleString('id-ID')} / {quote.payToken}
               {secondsLeft !== null && phase === 'waiting' ? ` · sisa ${secondsLeft} dtk` : ''}
             </AppText>
             <AppQrCode value={paymentUrl} />
-            <AppText style={{ opacity: 0.7, textAlign: 'center' }}>
+            <AppText lightColor={Brand.abyss} darkColor={Brand.abyss} style={{ opacity: 0.7, textAlign: 'center' }}>
               Customer scan QR ini dengan wallet Solana, atau terima link tagihannya.
             </AppText>
             <AppButton
@@ -171,13 +205,19 @@ export default function MerchantScreen() {
             >
               Kirim link tagihan
             </AppButton>
-            <AppText style={{ opacity: 0.55, fontSize: 12 }}>{COINGECKO_ATTRIBUTION}</AppText>
+            <AppText lightColor={Brand.abyss} darkColor={Brand.abyss} style={{ opacity: 0.55, fontSize: 12 }}>
+              {COINGECKO_ATTRIBUTION}
+            </AppText>
           </AppView>
         )}
 
-        {phase === 'waiting' && <AppText>Menunggu pembayaran… status dicek on-chain tiap 3 detik.</AppText>}
+        {phase === 'waiting' && (
+          <AppText style={{ textAlign: 'center', opacity: 0.75 }}>
+            Menunggu pembayaran… status dicek on-chain tiap 3 detik.
+          </AppText>
+        )}
         {phase === 'paid' && (
-          <AppView style={{ gap: 8 }}>
+          <AppView style={[styles.paidCard, { backgroundColor: cardBg, borderColor: cardBorder }]}>
             <AppText type="subtitle">🎉 Lunas!</AppText>
             <AppText>Pembayaran finalized. Notifikasi terkirim dan struk tersimpan di Riwayat.</AppText>
             <AppButton
@@ -195,3 +235,34 @@ export default function MerchantScreen() {
     </AppPage>
   )
 }
+
+const styles = StyleSheet.create({
+  amountInput: {
+    borderWidth: 1.5,
+    borderRadius: 16,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    fontSize: 28,
+    fontWeight: '700',
+  },
+  pill: {
+    flex: 1,
+    alignItems: 'center',
+    borderWidth: 1.5,
+    borderRadius: 999,
+    paddingVertical: 12,
+  },
+  qrCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24,
+    padding: 22,
+    gap: 12,
+    alignItems: 'center',
+  },
+  paidCard: {
+    borderWidth: 1,
+    borderRadius: 20,
+    padding: 18,
+    gap: 10,
+  },
+})
