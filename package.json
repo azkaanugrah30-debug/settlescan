@@ -10,6 +10,9 @@
     "express": "^4.19.2"
   },
   "overrides": {
-    "uuid": "9.0.1"
+    "uuid": "9.0.1",
+    "rpc-websockets": {
+      "uuid": "9.0.1"
+    }
   }
 }

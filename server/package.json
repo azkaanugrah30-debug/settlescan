@@ -19,6 +19,9 @@
   "type": "module",
   "version": "0.1.0",
   "overrides": {
-    "uuid": "9.0.1"
+    "uuid": "9.0.1",
+    "rpc-websockets": {
+      "uuid": "9.0.1"
+    }
   }
 }
