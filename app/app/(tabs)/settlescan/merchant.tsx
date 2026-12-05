@@ -199,7 +199,7 @@ export default function MerchantScreen() {
             <AppButton
               onPress={() => {
                 void Share.share({
-                  message: `SettleScan bill Rp${quote.amountIdr.toLocaleString('en-US')}: ${paymentUrl}`,
+                  message: paymentUrl,
                 })
               }}
             >

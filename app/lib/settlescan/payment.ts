@@ -45,7 +45,11 @@ export function buildPaymentUrl(req: PaymentRequest): string {
 }
 
 export function parsePaymentUrl(url: string): PaymentRequest {
-  const parsed = parseURL(url)
+  // Tolerate pasted share text: the merchant share message may carry prose
+  // around the link, so extract the bare solana: URL before parsing.
+  const start = url.indexOf('solana:')
+  const clean = (start >= 0 ? url.slice(start) : url).trim()
+  const parsed = parseURL(clean)
   if (!('recipient' in parsed)) {
     throw new Error('Only Solana Pay transfer requests are supported')
   }
