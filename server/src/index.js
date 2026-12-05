@@ -12,6 +12,7 @@ import {
   isExpired,
   quoteStatus,
 } from './lib.js';
+import { ICON_PNG_BASE64 } from './icon-data.js';
 
 const PORT = Number(process.env.PORT || 8787);
 const API_KEY = process.env.COINGECKO_API_KEY || '';
@@ -84,10 +85,32 @@ const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
 <rect x="112" y="240" width="288" height="32" rx="16" fill="#9945FF"/>
 </svg>`;
 app.get('/favicon.ico', (_req, res) => {
-  res.type('image/svg+xml').send(ICON_SVG);
+  res.type('image/png').send(Buffer.from(ICON_PNG_BASE64, 'base64'));
 });
 app.get('/icon.svg', (_req, res) => {
   res.type('image/svg+xml').send(ICON_SVG);
+});
+
+// Android App Links proof for wallet identity verification. Wallets such as
+// Phantom fetch this file from the app identity domain
+// (https://settlescan-zeta.vercel.app/.well-known/assetlinks.json) to confirm
+// that this domain really belongs to the SettleScan Android app. The
+// fingerprint below is the SHA-256 of the signing certificate of the APK
+// published in this project's GitHub Releases.
+const ASSET_LINKS = [
+  {
+    relation: ['delegate_permission/common.handle_all_urls'],
+    target: {
+      namespace: 'android_app',
+      package_name: 'com.azkaanugrah.settlescan',
+      sha256_cert_fingerprints: [
+        'BC:77:92:9E:C0:4E:12:17:26:CF:13:02:AA:31:3A:71:11:7E:F1:00:9A:FC:39:9E:BC:49:FD:18:38:F2:40:06',
+      ],
+    },
+  },
+];
+app.get('/.well-known/assetlinks.json', (_req, res) => {
+  res.type('application/json').send(JSON.stringify(ASSET_LINKS));
 });
 
 app.get('/api/price', async (req, res) => {

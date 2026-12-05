@@ -1,50 +1,15 @@
-# Welcome to your Expo app 👋
+# SettleScan — mobile app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The SettleScan Android app (Expo / React Native, scaffolded from the official Solana Mobile template). Merchants create Solana Pay bills priced in Rupiah with a CoinGecko rate locked for 60 seconds; customers scan the QR, check the token's liquidity, and pay through Mobile Wallet Adapter. Both sides get a notification and a digital receipt the moment the payment is finalized on-chain.
 
-## Get started
+Setup, architecture, and the full project README live in the [repository root](../README.md).
 
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+Quick start from this folder:
 
 ```bash
-npm run reset-project
+npm install
+cp .env.example .env   # point EXPO_PUBLIC_SETTLESCAN_SERVER_URL at the backend
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Release APKs are built with EAS (`eas build -p android --profile preview`) and published in the repo's GitHub Releases.

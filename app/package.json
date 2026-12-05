@@ -15,8 +15,8 @@
     "start": "expo start",
     "web": "expo start --web"
   },
-  "displayName": "Expo Web3.js Wallet example",
-  "description": "A wallet template for building a Solana mobile app with Expo, React Native, and Web3.js.",
+  "displayName": "SettleScan",
+  "description": "SettleScan \u2014 Solana Pay bills priced in Rupiah with CoinGecko rate lock, payment notifications, and digital receipts. Built with Expo, React Native, and Web3.js.",
   "usecase": "Mobile",
   "keywords": [
     "expo",
