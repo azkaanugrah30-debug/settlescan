@@ -8,6 +8,11 @@ The merchant prices in Indonesian Rupiah (local fiat) and chooses the settlement
 
 Built during the hackathon build window (1–15 December 2026).
 
+## Download & Demo
+
+- **Android APK (devnet build):** [SettleScan.apk](https://github.com/azkaanugrah30-debug/settlescan/releases/download/V1.0/SettleScan.apk) — from the [v1.0 release](https://github.com/azkaanugrah30-debug/settlescan/releases/tag/V1.0). Install it on any Android device, connect a wallet (e.g. Phantom in Testnet Mode, or the Fake Wallet), and run the full flow.
+- **Demo video (2:33):** [Watch on YouTube](https://youtu.be/uhrko7ZLj_o) — the complete merchant → customer payment flow on a real device, ending in the on-chain notification and digital receipt.
+
 ---
 
 ## Features
@@ -22,14 +27,14 @@ Built during the hackathon build window (1–15 December 2026).
 
 ## Screenshots
 
-> Placeholders — replace with real captures (2–4 screenshots or GIFs required for submission).
+Real captures from the app running on a phone (devnet):
 
 | | |
 |---|---|
-| ![Merchant — create a bill](screenshots/01-merchant-create-bill.png) | ![Rate locked + liquidity check](screenshots/02-rate-locked-liquidity.png) |
-| Merchant enters a Rupiah amount | CoinGecko rate locked for 60s, liquidity check passed |
-| ![Customer — tap or scan to pay](screenshots/03-customer-pay.png) | ![Confirmed + digital receipt](screenshots/04-confirmed-receipt.png) |
-| Customer scans the QR and signs | Finalized on-chain, notification + receipt on both phones |
+| ![Merchant — bill created with QR](screenshots/01-merchant-bill-qr.jpg) | ![Home — live SOL price](screenshots/02-home-live-price.jpg) |
+| Merchant creates a bill — CoinGecko rate locked, Solana Pay QR ready to scan or share | Live SOL price in Rupiah on the home screen — Data by CoinGecko |
+| ![Customer — payment details](screenshots/03-pay-details.jpg) | ![Paid — notification](screenshots/04-paid-notification.jpg) |
+| Customer reviews the payment details and signs in their wallet | Payment finalized on-chain — "Payment successful" with the notification banner |
 
 See the `screenshots/` folder.
 
