@@ -17,6 +17,9 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_SETTLESCAN_SERVER_URL": "https://settlescan-zeta.vercel.app"
       }
     },
     "production": {
@@ -24,6 +27,9 @@
       "autoIncrement": true,
       "android": {
         "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_SETTLESCAN_SERVER_URL": "https://settlescan-zeta.vercel.app"
       }
     }
   },
