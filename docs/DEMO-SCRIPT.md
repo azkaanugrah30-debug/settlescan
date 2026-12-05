@@ -1,7 +1,7 @@
 # SettleScan — Demo Video Script (≤ 3 minutes)
 
 **Format:** YouTube / Loom / X, public link. Max 3:00 — target cut: **2:55**.
-**Devices:** Two physical Android phones (Merchant + Customer) for the NFC tap; Fake Wallet on devnet (or a real wallet on Seeker/Android). Record the QR fallback take as insurance (see Fallback Plan).
+**Devices:** Two Android phones (Merchant + Customer), or one phone plus an emulator; Fake Wallet on devnet (or a real wallet on Seeker/Android).
 **Before recording:** Devnet SOL funded in the customer wallet · proxy server running · CoinGecko rate reachable · both phones' notifications unmuted, volume up (the register sound is part of the story) · screen-record both phones if possible, edit side-by-side for the confirmation moment.
 **Narration:** English (script below). Indonesian production notes are marked `[ID]`.
 
@@ -26,28 +26,27 @@
 **Shot list**
 - Merchant phone: open SettleScan → Merchant mode → type **Rp150.000**.
 - Screen shows USDC amount + "Rate locked · 0:60" countdown starting. CoinGecko attribution visible on the price screen — keep it in frame.
-- Customer offers a long-tail token → app runs the liquidity check → warning/result shown ("liquidity too thin — pay with SOL or USDC instead"), then customer picks USDC.
-- Merchant screen: QR code large + "Tap a phone here" NFC state animating.
+- Merchant screen: QR code large on its card, with the locked rate and countdown under it, plus the "share payment link" button.
 
 **Narration (EN)**
-> "The merchant just types the rupiah price. SettleScan gets a live rate from CoinGecko and locks it for sixty seconds — the price the customer signs is the price the merchant quoted. The customer wants to pay with a long-tail token, so SettleScan checks its biggest CoinGecko pool first. Too thin — so it says so *before* the transaction, not after a stuck settlement. They settle in USDC instead. One Solana Pay request is now live — as a QR code, and broadcast over NFC."
+> "The merchant just types the rupiah price. SettleScan gets a live rate from CoinGecko and locks it for sixty seconds — the price the customer signs is the price the merchant quoted. One Solana Pay request is now live, as a QR code — and as a shareable payment link."
 
 `[ID: Pastikan logo/atribusi CoinGecko terlihat minimal 2 detik. Tunjukkan countdown kurs terkunci — ini bukti "CoinGecko at work", bukan sekadar tempelan harga.]`
 
 ---
 
-## Segment 3 — Customer taps / scans and signs · 1:20–2:10
+## Segment 3 — Customer scans and signs · 1:20–2:10
 
 **Shot list**
-- Two phones come together — customer taps their phone against the merchant phone (NFC). Customer app opens with the payment details.
-- Close-up of payment details in plain language: Rp150.000 · 9.24 USDC · the CoinGecko rate used · estimated fee.
+- Customer opens SettleScan → Pay → scans the merchant's QR code. Payment details open, including the token's CoinGecko liquidity info.
+- Close-up of payment details in plain language: Rp150.000 · 9.24 USDC · the CoinGecko rate used.
 - Customer taps Connect → wallet (Mobile Wallet Adapter) → Sign.
 - Merchant screen status animates: *waiting → detected → …*
 
 **Narration (EN)**
-> "The customer taps their phone against the merchant's. The same Solana Pay request that was in the QR code arrives over NFC. Everything is in plain language — the rupiah price, the USDC amount, the exact CoinGecko rate, the fee. Connect, sign through Mobile Wallet Adapter — done. No addresses copied, nothing pasted."
+> "The customer scans one QR code. Everything is in plain language — the rupiah price, the USDC amount, the exact CoinGecko rate, and a liquidity check on the token from CoinGecko's onchain data, shown before signing. Connect, sign through Mobile Wallet Adapter — done. No addresses copied, nothing pasted."
 
-`[ID: Ini segmen yang dinilai juri untuk wallet flow. Rekam tanpa cut dari tap sampai tanda tangan selesai. Jika NFC gagal saat take, langsung pakai rencana fallback di bawah — jangan paksa take berulang.]`
+`[ID: Ini segmen yang dinilai juri untuk wallet flow. Rekam tanpa cut dari scan sampai tanda tangan selesai. Jika scan kamera bermasalah saat take, pakai rencana fallback di bawah — jangan paksa take berulang.]`
 
 ---
 
@@ -55,7 +54,7 @@
 
 **Shot list**
 - Merchant phone: status flips to **finalized** → notification drops in: "Rp150.000 received — 9.24 USDC · finalized" + register sound (let the sound play, don't talk over it).
-- Customer phone: notification + digital receipt opens — fiat amount, token paid, CoinGecko rate at payment time, transaction signature, explorer link.
+- Customer phone: notification + digital receipt in the history — fiat amount, token paid, CoinGecko rate at payment time, transaction signature.
 - Both phones side by side in one frame, both showing confirmation.
 
 **Narration (EN)**
@@ -68,24 +67,21 @@
 ## Segment 5 — Recap + close · 2:40–3:00
 
 **Shot list**
-- Merchant phone: end-of-day recap notification / history screen — today's total in Rupiah + USDC, list of receipts.
+- Merchant phone: receipts history screen — total received in Rupiah, list of receipts.
 - End card: SettleScan logo, "Built with CoinGecko API × Solana Mobile", repo + APK link.
 
 **Narration (EN)**
-> "At the end of the day, the merchant gets one recap: everything received, in rupiah and USDC. SettleScan — tap, pay with any token, settled in USDC, with a receipt the second it lands. Built on CoinGecko data and Solana Mobile."
+> "Every payment lands in one history: what was received, in rupiah and USDC, with the rate that was used. SettleScan — scan, pay with crypto, settled in USDC, with a receipt the second it lands. Built on CoinGecko data and Solana Mobile."
 
 `[ID: End card tahan 3 detik supaya link repo terbaca. Total durasi cek lagi sebelum upload: wajib ≤ 3:00.]`
 
 ---
 
-## Fallback plan — if NFC fails during recording
+## Fallback plan — if the camera scan fails during recording
 
-NFC is the one segment that depends on two specific physical phones behaving. Protect the shoot:
-
-1. **Pre-record a QR take of Segment 3** in the same session, same lighting: customer scans the QR code instead of tapping. The narration line "arrives over NFC" becomes: *"The customer scans the QR code — the exact same Solana Pay request the tap would have carried."* Everything after the scan is identical.
-2. **Do not fake the tap.** If the tap doesn't trigger on the day, cut to the QR take — judges install the APK and test the wallet flow themselves, and the QR flow is the same code path after delivery of the URL.
-3. **Emulator note:** if any segment must be re-shot on an emulator with the Fake Wallet, it is QR-only by definition — use the QR take and mention NFC as the on-device path in one line, exactly as scripted above.
-4. Keep one uncut take of whichever transport worked, from request creation to finalized, in the raw footage — if the listing/Q&A ever asks for proof, that take is it.
+1. **Use the payment link.** The merchant taps "Kirim link tagihan" and sends the same Solana Pay URL to the customer (e.g. via WhatsApp); the customer pastes it in the Pay screen ("Tempel dari clipboard" or manual entry). Everything after that is the identical flow.
+2. **Do not fake the scan.** Judges install the APK and test the wallet flow themselves — an honest link take beats a staged scan.
+3. Keep one uncut take of whichever intake worked, from bill creation to finalized, in the raw footage as proof of the end-to-end flow.
 
 ## Pre-upload checklist (video only)
 

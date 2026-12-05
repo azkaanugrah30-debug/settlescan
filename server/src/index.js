@@ -118,7 +118,7 @@ app.get('/api/quote/:id', (req, res) => {
 app.get('/api/liquidity/:mint', async (req, res) => {
   const { mint } = req.params;
   try {
-    const json = await coingeckoFetch(`/onchain/networks/solana/tokens/${encodeURIComponent(mint)}/top_pools`);
+    const json = await coingeckoFetch(`/onchain/networks/solana/tokens/${encodeURIComponent(mint)}/pools`);
     const pools = Array.isArray(json?.data) ? json.data : [];
     const liquidities = pools
       .map((p) => Number(p?.attributes?.reserve_in_usd))
