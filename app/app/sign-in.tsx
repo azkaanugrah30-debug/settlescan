@@ -50,6 +50,9 @@ export default function SignIn() {
         <View style={{ alignItems: 'center', gap: 16 }}>
           <AppText type="title">{AppConfig.name}</AppText>
           <Image source={require('../assets/images/icon.png')} style={{ width: 128, height: 128 }} />
+          <AppText type="subtitle" style={{ opacity: 0.7 }}>
+            Scan. Pay with crypto. Settled in USDC.
+          </AppText>
         </View>
         <View style={{ marginBottom: 16 }}>
           <AppButton

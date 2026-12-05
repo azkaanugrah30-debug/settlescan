@@ -24,18 +24,18 @@ export default function SettleScanHomeScreen() {
 
   const actions = [
     {
-      title: 'Mode Merchant',
-      subtitle: 'Buat tagihan Rupiah, terima USDC / SOL',
+      title: 'Merchant Mode',
+      subtitle: 'Create a bill in Rupiah, get paid in USDC / SOL',
       route: '/(tabs)/settlescan/merchant' as const,
     },
     {
-      title: 'Bayar',
-      subtitle: 'Scan QR atau buka link tagihan merchant',
+      title: 'Pay',
+      subtitle: 'Scan a QR or open a merchant payment link',
       route: '/(tabs)/settlescan/pay' as const,
     },
     {
-      title: 'Riwayat & Struk',
-      subtitle: 'Semua pembayaran masuk dan keluar',
+      title: 'Receipts',
+      subtitle: 'All incoming and outgoing payments',
       route: '/(tabs)/settlescan/receipts' as const,
     },
   ]
@@ -55,24 +55,24 @@ export default function SettleScanHomeScreen() {
             Scan. Pay with crypto. Settled in USDC.
           </AppText>
           <AppText lightColor="#FFFFFF" darkColor="#FFFFFF" style={{ opacity: 0.8, fontSize: 14 }}>
-            Notifikasi dan struk digital begitu pembayaran terkonfirmasi on-chain.
+            Instant notifications and digital receipts once a payment is confirmed on-chain.
           </AppText>
         </AppView>
 
         <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
           <AppText type="defaultSemiBold" style={{ color: Brand.primary }}>
-            Harga SOL saat ini
+            Current SOL price
           </AppText>
           {sol ? (
             <AppText style={{ fontSize: 24, fontWeight: '700' }}>
-              Rp{sol.idr.toLocaleString('id-ID')}
+              Rp{sol.idr.toLocaleString('en-US')}
               <AppText style={{ fontSize: 16, fontWeight: '400', opacity: 0.7 }}>
                 {'  '}· ${sol.usd.toLocaleString('en-US')}
               </AppText>
             </AppText>
           ) : (
             <AppText style={{ opacity: 0.7 }}>
-              {price.isError ? 'Server SettleScan belum terjangkau — harga tidak tampil.' : 'Memuat…'}
+              {price.isError ? 'SettleScan server unreachable — price unavailable.' : 'Loading…'}
             </AppText>
           )}
           <AppText style={{ opacity: 0.55, fontSize: 12 }}>{COINGECKO_ATTRIBUTION}</AppText>
@@ -100,8 +100,8 @@ export default function SettleScanHomeScreen() {
         </AppView>
 
         <AppText style={{ opacity: 0.6, fontSize: 13 }}>
-          Merchant memasang harga dalam Rupiah, CoinGecko mengunci kursnya, customer membayar via QR Solana Pay
-          atau link tagihan, dan kedua pihak menerima notifikasi saat transaksi finalized.
+          The merchant prices in Rupiah, CoinGecko locks the rate, the customer pays via a Solana Pay QR or
+          payment link, and both sides get a notification the moment the transaction is finalized.
         </AppText>
       </ScrollView>
     </AppPage>

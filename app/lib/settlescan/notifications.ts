@@ -45,7 +45,7 @@ export async function notifyNow(title: string, body: string): Promise<void> {
 }
 
 export const notifyPaymentReceived = (line: string) =>
-  notifyNow('💰 Pembayaran diterima', `${line} · finalized on Solana`)
+  notifyNow('💰 Payment received', `${line} · finalized on Solana`)
 
 export const notifyPaymentSent = (line: string) =>
-  notifyNow('✅ Pembayaran berhasil', `${line} · struk tersimpan di Riwayat`)
+  notifyNow('✅ Payment successful', `${line} · receipt saved under Receipts`)

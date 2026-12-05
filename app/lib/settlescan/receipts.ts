@@ -31,6 +31,6 @@ export async function saveReceipt(receipt: Receipt): Promise<void> {
 
 /** One-line receipt text, shared by the receipt screen and notifications. */
 export function formatReceiptLine(r: Receipt): string {
-  const fiat = r.amountIdr ? `Rp${r.amountIdr.toLocaleString('id-ID')} · ` : ''
+  const fiat = r.amountIdr ? `Rp${r.amountIdr.toLocaleString('en-US')} · ` : ''
   return `${fiat}${r.tokenAmount} ${r.token}`
 }

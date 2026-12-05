@@ -33,28 +33,28 @@ export default function ReceiptsScreen() {
   return (
     <AppPage>
       <ScrollView contentContainerStyle={{ gap: 12 }}>
-        <AppText type="subtitle">Struk digital</AppText>
+        <AppText type="subtitle">Digital receipts</AppText>
         {totalReceivedIdr > 0 && (
           <AppView style={[styles.summaryCard, { backgroundColor: Brand.primary }]}>
             <AppText lightColor="#FFFFFF" darkColor="#FFFFFF" style={{ opacity: 0.85, fontSize: 13 }}>
-              Total diterima
+              Total received
             </AppText>
             <AppText
               lightColor="#FFFFFF"
               darkColor="#FFFFFF"
               style={{ fontSize: 22, fontWeight: '700' }}
             >
-              Rp{totalReceivedIdr.toLocaleString('id-ID')}
+              Rp{totalReceivedIdr.toLocaleString('en-US')}
             </AppText>
           </AppView>
         )}
         {receipts.length === 0 && (
           <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
             <AppText style={{ fontSize: 28 }}>🧾</AppText>
-            <AppText type="defaultSemiBold">Belum ada transaksi</AppText>
+            <AppText type="defaultSemiBold">No transactions yet</AppText>
             <AppText style={{ opacity: 0.7 }}>
-              Struk pembayaran yang masuk dan keluar akan muncul di sini, lengkap dengan kurs CoinGecko
-              saat transaksi terjadi.
+              Incoming and outgoing payment receipts will appear here, complete with the CoinGecko rate
+              at the time of the transaction.
             </AppText>
           </AppView>
         )}
@@ -65,17 +65,17 @@ export default function ReceiptsScreen() {
           >
             <AppText type="defaultSemiBold" style={{ fontSize: 17 }}>
               <AppText style={{ color: r.kind === 'received' ? Brand.primary : undefined }}>
-                {r.kind === 'received' ? '↓ Masuk' : '↑ Keluar'}
+                {r.kind === 'received' ? '↓ Received' : '↑ Sent'}
               </AppText>
               {'  ·  '}
               {formatReceiptLine(r)}
             </AppText>
             <AppText style={{ opacity: 0.65, fontSize: 13 }}>
-              {new Date(r.createdAt).toLocaleString('id-ID')}
-              {r.rateIdrPerToken ? ` · kurs Rp${r.rateIdrPerToken.toLocaleString('id-ID')}` : ''}
+              {new Date(r.createdAt).toLocaleString('en-US')}
+              {r.rateIdrPerToken ? ` · rate Rp${r.rateIdrPerToken.toLocaleString('en-US')}` : ''}
             </AppText>
             <AppText style={{ opacity: 0.65, fontSize: 13 }}>
-              {r.kind === 'received' ? 'Dari' : 'Ke'}: {ellipsify(r.counterparty, 8)}
+              {r.kind === 'received' ? 'From' : 'To'}: {ellipsify(r.counterparty, 8)}
               {r.signature ? ` · tx ${ellipsify(r.signature, 8)}` : ''}
             </AppText>
           </AppView>

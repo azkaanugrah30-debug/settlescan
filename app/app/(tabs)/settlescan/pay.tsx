@@ -45,7 +45,7 @@ export default function PayScreen() {
       }
     } catch (e) {
       setPhase('error')
-      setError(`Kode QR ini bukan permintaan Solana Pay yang valid. ${e instanceof Error ? e.message : ''}`)
+      setError(`This QR code is not a valid Solana Pay request. ${e instanceof Error ? e.message : ''}`)
     }
   }, [])
 
@@ -62,7 +62,7 @@ export default function PayScreen() {
     if (text) await acceptUrl(text)
     else {
       setPhase('error')
-      setError('Clipboard kosong — salin dulu URL Solana Pay dari merchant.')
+      setError('Clipboard is empty — copy the Solana Pay URL from the merchant first.')
     }
   }, [acceptUrl])
 
@@ -101,7 +101,7 @@ export default function PayScreen() {
   if (!account) {
     return (
       <AppPage>
-        <AppText>Hubungkan wallet dulu dari tab Account untuk membayar.</AppText>
+        <AppText>Connect your wallet from the Account tab first to pay.</AppText>
       </AppPage>
     )
   }
@@ -116,7 +116,7 @@ export default function PayScreen() {
             void acceptUrl(data)
           }}
         />
-        <AppButton onPress={() => setPhase('idle')}>Batalkan scan</AppButton>
+        <AppButton onPress={() => setPhase('idle')}>Cancel scan</AppButton>
       </View>
     )
   }
@@ -142,15 +142,15 @@ export default function PayScreen() {
   return (
     <AppPage>
       <ScrollView contentContainerStyle={{ gap: 16 }}>
-        <AppText type="subtitle">Dapatkan tagihan</AppText>
+        <AppText type="subtitle">Get a bill</AppText>
         <AppView style={{ gap: 10, backgroundColor: 'transparent' }}>
-          {intakeRow('Scan QR merchant', 'Arahkan kamera ke QR tagihan', () => void startScan())}
-          {intakeRow('Tempel dari clipboard', 'Gunakan link tagihan yang dibagikan merchant', () =>
+          {intakeRow("Scan the merchant's QR", 'Point the camera at the bill QR code', () => void startScan())}
+          {intakeRow('Paste from clipboard', 'Use the payment link shared by the merchant', () =>
             void pasteFromClipboard(),
           )}
           <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
             <AppText type="defaultSemiBold" style={{ fontSize: 17 }}>
-              Masukkan URL tagihan
+              Enter the bill URL
             </AppText>
             <TextInput
               value={manualUrl}
@@ -166,7 +166,7 @@ export default function PayScreen() {
               onPress={() => void acceptUrl(manualUrl)}
               style={{ alignSelf: 'stretch' }}
             >
-              Gunakan URL ini
+              Use this URL
             </AppButton>
           </AppView>
         </AppView>
@@ -176,20 +176,20 @@ export default function PayScreen() {
         {request && (phase === 'review' || phase === 'paying' || phase === 'paid') && (
           <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
             <AppText type="defaultSemiBold" style={{ color: Brand.primary }}>
-              Detail pembayaran
+              Payment details
             </AppText>
             <AppText style={{ fontSize: 24, fontWeight: '700' }}>
               {request.amount} {request.splToken ? 'USDC' : 'SOL'}
             </AppText>
-            <AppText>Tujuan: {ellipsify(request.recipient, 8)}</AppText>
-            {request.message && <AppText>Keterangan: {request.message}</AppText>}
+            <AppText>To: {ellipsify(request.recipient, 8)}</AppText>
+            {request.message && <AppText>Note: {request.message}</AppText>}
             {liquidity && (
               <AppText style={{ opacity: 0.8 }}>
                 {liquidity.warning === true
-                  ? `⚠️ Likuiditas token ini tipis (pool terbesar $${Math.round(liquidity.topPoolLiquidityUsd ?? 0).toLocaleString('en-US')}) — pertimbangkan baik-baik.`
+                  ? `⚠️ Thin liquidity for this token (largest pool $${Math.round(liquidity.topPoolLiquidityUsd ?? 0).toLocaleString('en-US')}) — proceed with care.`
                   : liquidity.warning === false
-                    ? `Likuiditas sehat (pool terbesar $${Math.round(liquidity.topPoolLiquidityUsd ?? 0).toLocaleString('en-US')}).`
-                    : 'Cek likuiditas tidak tersedia untuk token ini.'}
+                    ? `Healthy liquidity (largest pool $${Math.round(liquidity.topPoolLiquidityUsd ?? 0).toLocaleString('en-US')}).`
+                    : 'Liquidity check unavailable for this token.'}
               </AppText>
             )}
             {phase !== 'paid' && (
@@ -199,7 +199,7 @@ export default function PayScreen() {
                 disabled={phase === 'paying'}
                 style={{ alignSelf: 'stretch', marginTop: 4 }}
               >
-                {phase === 'paying' ? 'Memproses…' : 'Bayar sekarang'}
+                {phase === 'paying' ? 'Processing…' : 'Pay now'}
               </AppButton>
             )}
           </AppView>
@@ -207,9 +207,9 @@ export default function PayScreen() {
 
         {phase === 'paid' && (
           <AppView style={[styles.card, { backgroundColor: cardBg, borderColor: cardBorder }]}>
-            <AppText type="subtitle">🎉 Pembayaran berhasil</AppText>
+            <AppText type="subtitle">🎉 Payment successful</AppText>
             <AppText style={{ opacity: 0.7 }}>Signature: {signature ? ellipsify(signature, 10) : '-'}</AppText>
-            <AppText>Notifikasi terkirim dan struk tersimpan di Riwayat.</AppText>
+            <AppText>Notification sent and the receipt is saved under Receipts.</AppText>
           </AppView>
         )}
       </ScrollView>

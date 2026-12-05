@@ -71,6 +71,25 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'settlescan-server', time: new Date().toISOString() });
 });
 
+// App icon served for wallet identity (Mobile Wallet Adapter fetches
+// <identity uri>/favicon.ico when a user connects a wallet).
+const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="96" fill="#1B0533"/>
+<g fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round">
+<path d="M96 176 V128 a32 32 0 0 1 32-32 h48"/>
+<path d="M336 96 h48 a32 32 0 0 1 32 32 v48"/>
+<path d="M416 336 v48 a32 32 0 0 1-32 32 h-48"/>
+<path d="M176 416 h-48 a32 32 0 0 1-32-32 v-48"/>
+</g>
+<rect x="112" y="240" width="288" height="32" rx="16" fill="#9945FF"/>
+</svg>`;
+app.get('/favicon.ico', (_req, res) => {
+  res.type('image/svg+xml').send(ICON_SVG);
+});
+app.get('/icon.svg', (_req, res) => {
+  res.type('image/svg+xml').send(ICON_SVG);
+});
+
 app.get('/api/price', async (req, res) => {
   const ids = String(req.query.ids || 'solana,usd-coin');
   const vs = String(req.query.vs || 'idr,usd');

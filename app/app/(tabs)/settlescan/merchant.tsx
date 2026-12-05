@@ -59,7 +59,7 @@ export default function MerchantScreen() {
     setPhase('creating')
     try {
       const amount = Number(amountIdr.replace(/[^0-9]/g, ''))
-      if (!Number.isFinite(amount) || amount <= 0) throw new Error('Nominal tidak valid')
+      if (!Number.isFinite(amount) || amount <= 0) throw new Error('Invalid amount')
       const q = await createQuote(amount, payToken)
       const reference = Keypair.generate().publicKey
       referenceRef.current = reference.toBase58()
@@ -69,7 +69,7 @@ export default function MerchantScreen() {
         splToken: payToken === 'USDC' ? usdcMint(selectedCluster.network) : undefined,
         references: [reference.toBase58()],
         label: 'SettleScan',
-        message: `Pembayaran Rp${amount.toLocaleString('id-ID')}`,
+        message: `SettleScan bill Rp${amount.toLocaleString('en-US')}`,
         memo: `settlescan:${q.quoteId.slice(0, 8)}`,
       })
       setQuote(q)
@@ -113,7 +113,7 @@ export default function MerchantScreen() {
   if (!account) {
     return (
       <AppPage>
-        <AppText>Hubungkan wallet dulu dari tab Account — alamat wallet Anda adalah tujuan pembayaran.</AppText>
+        <AppText>Connect your wallet from the Account tab first — your wallet address is the payment destination.</AppText>
       </AppPage>
     )
   }
@@ -145,13 +145,13 @@ export default function MerchantScreen() {
   return (
     <AppPage>
       <ScrollView contentContainerStyle={{ gap: 16 }}>
-        <AppText type="subtitle">Buat tagihan</AppText>
+        <AppText type="subtitle">Create a bill</AppText>
         <AppText style={{ opacity: 0.7 }}>
-          Penerima: {ellipsify(account.address.toBase58(), 8)} ({selectedCluster.name})
+          Recipient: {ellipsify(account.address.toBase58(), 8)} ({selectedCluster.name})
         </AppText>
 
         <AppView style={{ gap: 8, backgroundColor: 'transparent' }}>
-          <AppText type="defaultSemiBold">Nominal (Rupiah)</AppText>
+          <AppText type="defaultSemiBold">Amount (Rupiah)</AppText>
           <TextInput
             value={amountIdr}
             onChangeText={setAmountIdr}
@@ -166,16 +166,16 @@ export default function MerchantScreen() {
         </AppView>
 
         <AppView style={{ flexDirection: 'row', gap: 10, backgroundColor: 'transparent' }}>
-          {tokenPill('USDC', 'Dibayar USDC')}
-          {tokenPill('SOL', 'Dibayar SOL')}
+          {tokenPill('USDC', 'Paid in USDC')}
+          {tokenPill('SOL', 'Paid in SOL')}
         </AppView>
 
         {(phase === 'idle' || phase === 'error') && (
           <AppButton variant="filled" onPress={createBill} style={{ alignSelf: 'stretch' }}>
-            Buat Tagihan
+            Create Bill
           </AppButton>
         )}
-        {phase === 'creating' && <AppText>Mengunci kurs di CoinGecko…</AppText>}
+        {phase === 'creating' && <AppText>Locking the CoinGecko rate…</AppText>}
         {error && <AppText style={{ color: '#E5484D' }}>{error}</AppText>}
 
         {quote && paymentUrl && (phase === 'waiting' || phase === 'paid') && (
@@ -189,21 +189,21 @@ export default function MerchantScreen() {
               {quote.tokenAmount} {quote.payToken}
             </AppText>
             <AppText lightColor={Brand.abyss} darkColor={Brand.abyss} style={{ opacity: 0.7, textAlign: 'center' }}>
-              Kurs terkunci: Rp{quote.rateIdrPerToken.toLocaleString('id-ID')} / {quote.payToken}
-              {secondsLeft !== null && phase === 'waiting' ? ` · sisa ${secondsLeft} dtk` : ''}
+              Rate locked: Rp{quote.rateIdrPerToken.toLocaleString('en-US')} / {quote.payToken}
+              {secondsLeft !== null && phase === 'waiting' ? ` · ${secondsLeft}s left` : ''}
             </AppText>
             <AppQrCode value={paymentUrl} />
             <AppText lightColor={Brand.abyss} darkColor={Brand.abyss} style={{ opacity: 0.7, textAlign: 'center' }}>
-              Customer scan QR ini dengan wallet Solana, atau terima link tagihannya.
+              The customer scans this QR with a Solana wallet, or opens the payment link.
             </AppText>
             <AppButton
               onPress={() => {
                 void Share.share({
-                  message: `Tagihan SettleScan Rp${quote.amountIdr.toLocaleString('id-ID')}: ${paymentUrl}`,
+                  message: `SettleScan bill Rp${quote.amountIdr.toLocaleString('en-US')}: ${paymentUrl}`,
                 })
               }}
             >
-              Kirim link tagihan
+              Share payment link
             </AppButton>
             <AppText lightColor={Brand.abyss} darkColor={Brand.abyss} style={{ opacity: 0.55, fontSize: 12 }}>
               {COINGECKO_ATTRIBUTION}
@@ -213,13 +213,13 @@ export default function MerchantScreen() {
 
         {phase === 'waiting' && (
           <AppText style={{ textAlign: 'center', opacity: 0.75 }}>
-            Menunggu pembayaran… status dicek on-chain tiap 3 detik.
+            Waiting for payment… status is checked on-chain every 3 seconds.
           </AppText>
         )}
         {phase === 'paid' && (
           <AppView style={[styles.paidCard, { backgroundColor: cardBg, borderColor: cardBorder }]}>
-            <AppText type="subtitle">🎉 Lunas!</AppText>
-            <AppText>Pembayaran finalized. Notifikasi terkirim dan struk tersimpan di Riwayat.</AppText>
+            <AppText type="subtitle">🎉 Paid!</AppText>
+            <AppText>Payment finalized. Notification sent and the receipt is saved under Receipts.</AppText>
             <AppButton
               onPress={() => {
                 setPhase('idle')
@@ -227,7 +227,7 @@ export default function MerchantScreen() {
                 setPaymentUrl(null)
               }}
             >
-              Tagihan baru
+              New bill
             </AppButton>
           </AppView>
         )}

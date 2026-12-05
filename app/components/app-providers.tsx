@@ -5,7 +5,7 @@ import { AuthProvider } from '@/components/auth/auth-provider'
 import { ClusterProvider, useCluster } from '@/components/cluster/cluster-provider'
 import { AppTheme } from '@/components/app-theme'
 
-const identity = { name: 'App' }
+const identity = { name: 'SettleScan', uri: 'https://settlescan-zeta.vercel.app', icon: 'favicon.ico' }
 const queryClient = new QueryClient()
 export function AppProviders({ children }: PropsWithChildren) {
   return (

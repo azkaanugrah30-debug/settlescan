@@ -6,9 +6,9 @@ export default function SettleScanLayout() {
   return (
     <Stack screenOptions={{ headerTitle: 'SettleScan', headerRight: () => <WalletUiDropdown /> }}>
       <Stack.Screen name="index" options={{ headerTitle: 'SettleScan' }} />
-      <Stack.Screen name="merchant" options={{ headerTitle: 'Merchant — Terima Bayaran' }} />
-      <Stack.Screen name="pay" options={{ headerTitle: 'Bayar' }} />
-      <Stack.Screen name="receipts" options={{ headerTitle: 'Riwayat & Struk' }} />
+      <Stack.Screen name="merchant" options={{ headerTitle: 'Merchant — Accept Payments' }} />
+      <Stack.Screen name="pay" options={{ headerTitle: 'Pay' }} />
+      <Stack.Screen name="receipts" options={{ headerTitle: 'Receipts' }} />
     </Stack>
   )
 }
