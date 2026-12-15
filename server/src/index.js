@@ -72,6 +72,15 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true, service: 'settlescan-server', time: new Date().toISOString() });
 });
 
+app.get('/', (_req, res) => {
+  res.json({
+    ok: true,
+    service: 'settlescan-server',
+    description: 'SettleScan payment server: fiat-priced bills settled in USDC on Solana.',
+    health: '/health',
+  });
+});
+
 // App icon served for wallet identity (Mobile Wallet Adapter fetches
 // <identity uri>/favicon.ico when a user connects a wallet).
 const ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
