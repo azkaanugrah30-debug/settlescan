@@ -244,3 +244,7 @@ if (isMain) {
     console.log(`settlescan-server listening on http://localhost:${PORT} (coingecko tier: ${API_KEY ? API_TIER : 'public/no-key'}, rpc: ${RPC_URL})`);
   });
 }
+
+// Vercel may invoke this module directly as the function entry for
+// some routes (notably "/"), so the default export must be the app.
+export default app;
